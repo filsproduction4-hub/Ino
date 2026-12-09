@@ -1,0 +1,6 @@
+{
+  "name": "Ino — Boutique de Perruques de Luxe",
+  "description": "Boutique en ligne professionnelle et élégante de vente de perruques naturelles, synthétiques, lace frontal, lace closure et accessoires capillaires en FCFA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

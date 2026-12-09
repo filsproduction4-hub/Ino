@@ -1,0 +1,273 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalogue item representing a wig sold on Ino.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 160, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "priceFcfa": { "type": "number" },
+        "promoPriceFcfa": { "type": "number" },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Perruques naturelles",
+            "Perruques synthétiques",
+            "Lace frontal",
+            "Lace closure",
+            "Perruques bob",
+            "Perruques longues",
+            "Perruques courtes",
+            "Perruques bouclées",
+            "Perruques lisses",
+            "Perruques colorées"
+          ]
+        },
+        "length": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "color": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "hairType": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "stock": { "type": "number" },
+        "active": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "isNew": { "type": "boolean" },
+        "salesCount": { "type": "number" },
+        "images": { "type": "array" },
+        "characteristics": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "slug",
+        "description",
+        "priceFcfa",
+        "category",
+        "length",
+        "color",
+        "hairType",
+        "stock",
+        "active",
+        "featured",
+        "isNew",
+        "salesCount",
+        "images",
+        "characteristics",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile storing personal info, addresses, and favorite product IDs.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 2, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "defaultCity": { "type": "string", "maxLength": 80 },
+        "defaultAddress": { "type": "string", "maxLength": 240 },
+        "addresses": { "type": "array" },
+        "favorites": { "type": "array" },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "favorites", "addresses", "status", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order supporting both guest and authenticated checkout.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 6, "maxLength": 40, "pattern": "^INO-[0-9A-Z\\-]+$" },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "customerEmail": { "type": "string", "maxLength": 180 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "address": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "deliveryMode": { "type": "string", "enum": ["Livraison à domicile", "Retrait en boutique"] },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["Paiement à la livraison", "MTN Mobile Money", "Airtel Money", "Carte bancaire"]
+        },
+        "paymentStatus": { "type": "string", "enum": ["En attente", "Payé", "Échoué"] },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Commande reçue",
+            "Commande confirmée",
+            "En préparation",
+            "Expédiée",
+            "En cours de livraison",
+            "Livrée",
+            "Annulée"
+          ]
+        },
+        "items": { "type": "array" },
+        "subtotalFcfa": { "type": "number" },
+        "deliveryFeeFcfa": { "type": "number" },
+        "discountFcfa": { "type": "number" },
+        "promoCode": { "type": "string", "maxLength": 40 },
+        "totalAmountFcfa": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "customerName",
+        "customerPhone",
+        "city",
+        "address",
+        "deliveryMode",
+        "paymentMethod",
+        "paymentStatus",
+        "status",
+        "items",
+        "subtotalFcfa",
+        "deliveryFeeFcfa",
+        "discountFcfa",
+        "totalAmountFcfa",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Non-PII public order tracking status keyed by orderNumber.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 6, "maxLength": 40, "pattern": "^INO-[0-9A-Z\\-]+$" },
+        "orderId": { "type": "string", "minLength": 2, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Commande reçue",
+            "Commande confirmée",
+            "En préparation",
+            "Expédiée",
+            "En cours de livraison",
+            "Livrée",
+            "Annulée"
+          ]
+        },
+        "paymentStatus": { "type": "string", "enum": ["En attente", "Payé", "Échoué"] },
+        "deliveryMode": { "type": "string", "enum": ["Livraison à domicile", "Retrait en boutique"] },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "totalAmountFcfa": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "orderId", "status", "paymentStatus", "deliveryMode", "city", "totalAmountFcfa", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Moderated customer review on a product.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 2, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 2, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "authorUid", "authorName", "rating", "comment", "status", "createdAt"]
+    },
+    "PromoCode": {
+      "title": "PromoCode",
+      "description": "Commercial promotion and discount code.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[A-Z0-9_\\-]+$" },
+        "discountType": { "type": "string", "enum": ["percent", "fixed"] },
+        "value": { "type": "number" },
+        "minOrderFcfa": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountType", "value", "minOrderFcfa", "active", "createdAt"]
+    },
+    "DeliveryZone": {
+      "title": "DeliveryZone",
+      "description": "City delivery zone and shipping fee in FCFA.",
+      "type": "object",
+      "properties": {
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "feeFcfa": { "type": "number" },
+        "estimatedDays": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["city", "feeFcfa", "estimatedDays", "active"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Client inquiry sent via contact form.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "read", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator membership marker.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "addedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly browsable wig catalog managed by administrators."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile isolated by UID and admin role."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing delivery PII, readable only by owner or admin."
+    },
+    "/orderTracking/{orderNumber}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Non-PII order status document keyed by unique orderNumber for guest and client tracking."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Product reviews moderated by administrators before public visibility."
+    },
+    "/promos/{promoId}": {
+      "schema": { "$ref": "#/entities/PromoCode" },
+      "description": "Discount codes managed by administrators."
+    },
+    "/deliveryZones/{zoneId}": {
+      "schema": { "$ref": "#/entities/DeliveryZone" },
+      "description": "Delivery cities, fees, and estimated delays."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact form messages readable only by administrators."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "RBAC admin marker documents."
+    }
+  }
+}
